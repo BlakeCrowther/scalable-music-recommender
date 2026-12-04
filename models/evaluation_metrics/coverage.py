@@ -1,5 +1,6 @@
 from pyspark.sql.functions import countDistinct
-    
+
+
 def calculate_user_coverage(total_users, prediction_user_size):
     """
     Calculate user coverage.
@@ -22,5 +23,3 @@ def calculate_song_coverage(total_songs, prediction_song_size):
     """
     song_coverage = prediction_song_size / total_songs if total_songs > 0 else 0.0
     return song_coverage
-
-    
