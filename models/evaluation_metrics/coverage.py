@@ -1,6 +1,3 @@
-from pyspark.sql.functions import countDistinct
-
-
 def calculate_user_coverage(total_users, prediction_user_size):
     """
     Calculate user coverage.

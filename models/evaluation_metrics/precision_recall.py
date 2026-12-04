@@ -1,5 +1,4 @@
-from pyspark.sql.functions import col, explode, lit, row_number, when
-from pyspark.sql.window import Window
+from pyspark.sql.functions import col, when
 
 
 def calculate_precision_recall(recommendations, test_set, relevance_threshold):

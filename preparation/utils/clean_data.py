@@ -1,4 +1,4 @@
-from pyspark.sql.functions import split, col
+from pyspark.sql.functions import col
 
 
 def cleaned_df(song_ratings, song_attributes, genre_hierarchy):
