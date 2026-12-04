@@ -1,6 +1,8 @@
-from pyspark.ml.classification import LogisticRegressionModel, RandomForestClassificationModel
+from pyspark.ml.classification import (
+    LogisticRegressionModel,
+    RandomForestClassificationModel,
+)
 from pyspark.ml.recommendation import ALSModel
-\
 
 MODEL_MAPPING = {
     "LogisticRegression": LogisticRegressionModel,
@@ -8,6 +10,7 @@ MODEL_MAPPING = {
     "ALS": ALSModel,
     # Add other models as needed
 }
+
 
 def load_model(model_type, model_path):
     """
@@ -22,10 +25,10 @@ def load_model(model_type, model_path):
     """
     # Get the model class from the mapping dictionary
     model_class = MODEL_MAPPING.get(model_type)
-    
+
     if model_class is None:
         raise ValueError(f"Unknown model type: {model_type}")
-    
+
     # Load the model using the appropriate class
     model = model_class.load(model_path)
     return model

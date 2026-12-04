@@ -1,4 +1,4 @@
-from .rmse import *
-from .mae import *
 from .coverage import *
+from .mae import *
 from .precision_recall import *
+from .rmse import *

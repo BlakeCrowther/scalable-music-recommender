@@ -1,5 +1,11 @@
 # Music Match Model
 
+## Quickstart
+- Needs [uv](https://docs.astral.sh/uv/). Python 3.11 is pinned in `.python-version`.
+- `make bootstrap` installs the locked environment.
+- `make verify` runs lint, type check and tests (the same gate CI runs).
+- `make dev` starts JupyterLab with Spark in Docker (`launch.sh`).
+
 ## Dataset
 - Requested from Yahoo! Music: [Yahoo! Music User Ratings of Songs with Artist, Album, and Genre Meta Information, v. 1.0 (1.4 Gbyte & 1.1 Gbyte)](https://webscope.sandbox.yahoo.com/catalog.php?datatype=r&did=2)
 - Files include:

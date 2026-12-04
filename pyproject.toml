@@ -1,0 +1,36 @@
+[project]
+name = "scalable-music-recommender"
+version = "0.1.0"
+description = "ALS music recommender on PySpark, trained on Yahoo! Music ratings"
+requires-python = ">=3.11,<3.12"
+# pyspark 3.5 matches the sparkVersion recorded in models/als_model/metadata.
+# Pinned to 3.11: pyspark 3.5 still imports distutils, which Python 3.12 removed.
+dependencies = ["pyspark[ml]>=3.5,<3.6"]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.390",
+    "pytest>=8.3",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+# Not an installable package; the modules are run from the repo root.
+package = false
+
+[tool.ruff]
+# Notebook outputs would churn under the formatter; see AGENTS.md "Lint scope".
+extend-exclude = [".claude", "*.ipynb"]
+# The notebooks ran on Python 3.10 (kernel metadata in notebooks/data_preparation.ipynb), so the modules must stay 3.10-compatible.
+target-version = "py310"
+
+[tool.pyright]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+include = ["data", "models", "preparation", "tests"]
+# tests/ is strict; the other packages run in basic mode.
+strict = ["tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
