@@ -84,3 +84,25 @@ Every repo may go public, and history is public with it.
 - Start a session in the repo you're changing, so its skills, `.claude/launch.json` and `AGENTS.md` load. Start from dev-home only for work that spans repos.
 
 <!-- dev-home:standards:end -->
+
+## Repo commands
+
+Run from the repo root. Python is managed by uv; never use pip or poetry here.
+
+| Command | What it runs | Notes |
+|---|---|---|
+| `make bootstrap` | `uv sync --locked` | Python 3.11 (`.python-version`); `pyspark[ml]` 3.5 to match `models/als_model` (`sparkVersion` 3.5.0) |
+| `make verify` | `lint` + `typecheck` + `test` | Run before claiming done. CI runs it on every PR |
+| `make lint` | `ruff check`, `ruff format --check`, `tools/check-doc-frontmatter .` | |
+| `make format` | `ruff check --fix`, `ruff format` | Auto-fixes what `lint` reports |
+| `make typecheck` | `pyright` | Basic mode for legacy code; `tests/` is strict |
+| `make test` | `pytest` | Import smoke test of every notebook-imported module |
+| `make dev` | `./launch.sh` | JupyterLab with Spark in Docker. Interactive, needs Docker |
+
+There is no `services` target: Spark runs inside the `launch.sh` container. Local Spark needs Java; the notebooks' kernel and Hadoop come from that image.
+
+### Lint scope
+
+- Excluded: `.claude/` (worktrees) and `*.ipynb`. The formatter rewrites notebook cells and outputs, so notebooks are not linted. Logic lives in `data/`, `preparation/` and `models/`, which are linted and type checked.
+- Ruff runs with default rules and style. Pyright runs on `data`, `models`, `preparation` and `tests`.
+- `models/utils/__init__.py` re-exports `load_model` with an explicit alias because notebooks import it from the package.
