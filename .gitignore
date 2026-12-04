@@ -12,3 +12,5 @@ __pycache__/
 
 # Ignore Jupyter Checkpoints in any parent directory
 **/.ipynb_checkpoints
+# Local virtualenv from `uv sync`
+.venv/
