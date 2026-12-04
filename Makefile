@@ -1,4 +1,4 @@
-# Command surface for STANDARDS.md section 3. Every target runs through uv.
+# Every target runs through uv. Commands are also listed in AGENTS.md.
 .PHONY: bootstrap dev format lint typecheck test verify
 
 bootstrap:

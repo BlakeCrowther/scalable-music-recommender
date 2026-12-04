@@ -42,8 +42,8 @@ def load_from_hdfs(dataset, partitions=10):
         else:
             test_data = test_data.union(test_partition_df)
 
-    # load_from_hdfs needs at least one partition; with zero the loops leave these as None.
-    assert train_data is not None and test_data is not None, "partitions must be >= 1"
+    if train_data is None or test_data is None:
+        raise ValueError("partitions must be >= 1")
     print(
         f"Loaded {train_data.count()} training records and {test_data.count()} test records from HDFS"
     )
