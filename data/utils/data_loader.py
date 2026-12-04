@@ -1,11 +1,16 @@
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
 
-HDFS_DATA = f"hdfs:///data"
+HDFS_DATA = "hdfs:///data"
 
 
 def load_file_from_hdfs(file_name):
     hdfs_file_path = f"{HDFS_DATA}/{file_name}"
     spark = SparkSession.getActiveSession()
+    if spark is None:
+        raise RuntimeError(
+            "No active SparkSession; create one before loading from HDFS"
+        )
     return spark.read.csv(hdfs_file_path, sep="\t", header=False, inferSchema=True)
 
 
@@ -37,6 +42,8 @@ def load_from_hdfs(dataset, partitions=10):
         else:
             test_data = test_data.union(test_partition_df)
 
+    # load_from_hdfs needs at least one partition; with zero the loops leave these as None.
+    assert train_data is not None and test_data is not None, "partitions must be >= 1"
     print(
         f"Loaded {train_data.count()} training records and {test_data.count()} test records from HDFS"
     )
